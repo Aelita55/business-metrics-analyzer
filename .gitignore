@@ -1,4 +1,4 @@
-.venv/
+﻿.venv/
 __pycache__/
 *.pyc
 .env
@@ -22,3 +22,6 @@ __pycache__/
 .vscode/
 .idea/
 .DS_Store
+
+# Testing
+.pytest_cache/
