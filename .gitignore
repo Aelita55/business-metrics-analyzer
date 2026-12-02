@@ -6,3 +6,19 @@ __pycache__/
 .vscode/
 *.xlsx
 *.csv
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# env
+.env
+
+# SQLite
+*.db
+*.sqlite3
+
+# IDE / macOS
+.vscode/
+.idea/
+.DS_Store

@@ -1,0 +1,73 @@
+@startuml
+title Business Metrics Analyzer — ER Diagram
+
+hide circle
+skinparam linetype ortho
+skinparam entity {
+  BackgroundColor #FDFDFD
+  BorderColor #333333
+}
+
+entity "User" as user {
+  *id : integer <<PK>>
+  --
+  username : varchar(50) <<unique>>
+  email : varchar(100) <<unique>>
+  password_hash : varchar(255)
+  role : varchar(20)
+  created_at : timestamp
+}
+
+entity "Product" as product {
+  *id : integer <<PK>>
+  --
+  name : varchar(100)
+  category : varchar(50) <<index>>
+  price : numeric(10,2)
+}
+
+entity "Sale" as sale {
+  *id : integer <<PK>>
+  --
+  sale_date : date
+  month : varchar(7) <<index>>
+  revenue : numeric(12,2)
+  cost : numeric(12,2)
+  orders_count : integer
+  product_id : integer <<FK>>
+  manager_id : integer <<FK>>
+}
+
+entity "Kpi" as kpi {
+  *id : integer <<PK>>
+  --
+  period : varchar(7) <<index>>
+  metric_name : varchar(50) <<FK>>
+  value : numeric(12,4)
+  calculated_at : timestamp
+}
+
+entity "Report" as report {
+  *id : integer <<PK>>
+  --
+  report_type : varchar(30)
+  period : varchar(7)
+  file_path : varchar(255)
+  created_by : integer <<FK>>
+  created_at : timestamp
+}
+
+entity "MetricSetting" as metric {
+  *id : integer <<PK>>
+  --
+  metric_name : varchar(50) <<unique>>
+  formula : text
+  is_active : boolean
+}
+
+user ||--o{ sale
+product ||--o{ sale
+user ||--o{ report
+metric ||--o{ kpi
+
+@enduml
